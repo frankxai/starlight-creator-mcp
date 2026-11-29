@@ -47,6 +47,12 @@ jobs:
       - run: pnpm lint
       - run: npx vitest run packages/packs-spec packages/core
       - run: pnpm run test:release
+      - name: Verify Edge Foundry Worker build and MCP contract
+        working-directory: packages/server/examples/edge-receipts
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm test
+          pnpm build
   storage-runtime:
     # Real S3 SDK transport through guardedFetch (>2 MB SigV4 upload) on every advertised Node major.
     needs: [scope, typecheck-unit]
