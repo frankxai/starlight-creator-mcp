@@ -1,0 +1,24 @@
+{
+  "name": "starlight-edge-receipts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@11.5.0",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf deploy --dry-run",
+    "deploy": "cf deploy",
+    "test": "node --test worker.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-rc.6",
+    "cf": "1.0.0-rc.6",
+    "vite": "8.2.4"
+  }
+}
